@@ -18,6 +18,24 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Generate debug.keystore if missing
+        run: |
+          if [ ! -f debug.keystore ]; then
+            STORE_PASS=$(grep -oP 'storePassword\s*=\s*"\K[^"]+' app/build.gradle* 2>/dev/null | head -n 1)
+            KEY_PASS=$(grep -oP 'keyPassword\s*=\s*"\K[^"]+' app/build.gradle* 2>/dev/null | head -n 1)
+            KEY_ALIAS=$(grep -oP 'keyAlias\s*=\s*"\K[^"]+' app/build.gradle* 2>/dev/null | head -n 1)
+            STORE_PASS=${STORE_PASS:-android}
+            KEY_PASS=${KEY_PASS:-android}
+            KEY_ALIAS=${KEY_ALIAS:-androiddebugkey}
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$KEY_ALIAS" \
+              -storepass "$STORE_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
