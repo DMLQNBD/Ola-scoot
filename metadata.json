@@ -1,0 +1,6 @@
+{
+  "name": "Ola Scoot Racer",
+  "description": "Ultra-lightweight low-poly 3D electric scooter racing game with live vcan0 CAN bus controls, EV physics, Endless Traffic, and Time Attack modes for MoveOS Android dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

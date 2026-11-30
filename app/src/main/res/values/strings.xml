@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Ola Scoot Racer</string>
+    <string name="mode_endless_title">ENDLESS TRAFFIC</string>
+    <string name="mode_endless_subtitle">4-lane highway • Near-miss combos</string>
+    <string name="mode_time_attack_title">TIME ATTACK</string>
+    <string name="mode_time_attack_subtitle">3-lap urban circuit • Sector splits</string>
+    <string name="action_settings">SETTINGS</string>
+    <string name="action_calibrate">CALIBRATE SCOOTER CONTROLS</string>
+    <string name="badge_vcan_live">VCAN0 LIVE</string>
+    <string name="badge_touch_mode">TOUCH MODE</string>
+    <string name="physics_arcade">ARCADE</string>
+    <string name="physics_realistic">REALISTIC</string>
+    <string name="camera_cockpit">COCKPIT</string>
+    <string name="camera_chase">CHASE</string>
+    <string name="theme_amoled_night">AMOLED NIGHT</string>
+    <string name="theme_day_contrast">DAY HIGH-CONTRAST</string>
+    <string name="cd_toggle_camera">Toggle camera view</string>
+    <string name="cd_pause_game">Pause race</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_steer_left">Steer left</string>
+    <string name="cd_steer_right">Steer right</string>
+    <string name="cd_brake">Brake and regenerative braking</string>
+    <string name="cd_boost">Throttle and EV boost</string>
+</resources>
