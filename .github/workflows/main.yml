@@ -1,0 +1,31 @@
+name: Build Ola Scoot APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Android APK with cargo-quad-apk
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}":/root/src \
+            -w /root/src \
+            notfl3/cargo-apk \
+            cargo quad-apk build --release
+
+      - name: Verify APK output
+        run: find target -name "*.apk" -ls
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ola-scoot-racer-apk
+          path: target/android-artifacts/release/apk/*.apk
+          if-no-files-found: error
