@@ -12,31 +12,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Locate Cargo.toml and Build Android APK
-        run: |
-          CARGO_FILE=$(find . -maxdepth 3 -name "Cargo.toml" | head -n 1)
-          if [ -z "$CARGO_FILE" ]; then
-            echo "ERROR: No Cargo.toml found in repository. Files present:"
-            find . -maxdepth 3 -not -path '*/.*'
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$CARGO_FILE")
-          echo "Found Cargo.toml in: $PROJECT_DIR"
-          docker run --rm \
-            -v "${{ github.workspace }}":/root/src \
-            -w "/root/src/${PROJECT_DIR#./}" \
-            notfl3/cargo-apk \
-            cargo quad-apk build --release
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
 
-      - name: Collect Built APK
-        run: |
-          mkdir -p out_apk
-          find . -name "*.apk" -exec cp {} out_apk/ \;
-          ls -lh out_apk/
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
 
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: ola-scoot-racer-apk
-          path: out_apk/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
